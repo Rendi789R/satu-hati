@@ -1,34 +1,38 @@
-# Momen yang Kita Lalui (Next.js)
+# Selamat Ulang Tahun (Scrapbook Pink)
 
-Contoh website kejutan ulang tahun tentang bagaimana kalian tumbuh dan menjalani hubungan: foto sebagai pemeran utama, motion Ken Burns + parallax, dan warna antarmuka yang diturunkan dari palet foto (tanpa ungu). Mengikuti `PRD.md` dan `DESIGN.md`.
+Website kejutan ulang tahun satu halaman, mobile-first, bergaya scrapbook pink romantis: intro kue dan lilin, surat yang diketik, galeri polaroid dengan stiker dan lightbox, timeline cerita, harapan dengan tiup lilin dan confetti, lalu penutup hangat. Musik latar mulai saat tombol "Mulai" ditekan. Mengikuti `PRD.md` dan `DESIGN.md`.
 
 ## Menjalankan
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build && npm start
+npm run build && npm start   # menyajikan folder out/ di http://localhost:3000
+npm run build:single         # dist/index.html mandiri (foto + musik tertanam)
 ```
 Nama penerima: tambahkan `#Nama` di URL, contoh `http://localhost:3000/#Aurel`.
 
 ## Struktur
-- `data/content.ts`: semua teks, bab, foto, titik fokus, palet. Edit di sini.
-- `lib/color.ts`: palet foto menjadi token warna (OKLCH), larangan ungu, mode siang/malam.
-- `components/Film.tsx`: adegan, parallax, Ken Burns, reveal kata, perpindahan warna.
-- `lib/music.ts`: pemutar musik latar (`public/music/track.m4a`, berulang), mulai pada sentuhan pertama. Ganti lagu dengan menimpa file itu.
-- `lib/flowers.ts`: bunga canvas (tumbuh, mekar, memudar) bertinta palet foto aktif.
-- `app/globals.css`: token desain, grain, motion, reduced motion.
-- `public/photos/`: foto (WebP, tanpa metadata). `data/photos.json`: rasio, 5 warna, dan titik fokus tiap foto.
+- `data/content.ts`: semua teks (pembuka, 4 kartu pesan, galeri, 4 bab cerita, harapan, penutup) dan pemetaan foto.
+- `data/photos.json`: rasio, palet, dan titik fokus tiap foto.
+- `components/Film.tsx`: seluruh adegan, efek ketik, scrapbook, lightbox, wish, confetti, kontrol musik.
+- `components/Typewriter.tsx`: efek ketik saat kartu masuk layar (langsung tampil penuh untuk reduced motion dan pembaca layar).
+- `components/Confetti.tsx`: ledakan emoji saat mulai dan saat lilin ditiup.
+- `lib/music.ts`: pemutar musik latar (`public/music/track.m4a`, berulang), mulai pada sentuhan pertama.
+- `app/globals.css`: token warna pink/plum, animasi, responsif, reduced motion.
+- `scripts/serve.mjs`: server statis kecil untuk menguji `out/`.
+- `scripts/build-single.mjs`: menggabungkan React, CSS, musik, dan foto menjadi `dist/index.html`.
+- `public/photos/`: foto (WebP, tanpa metadata).
 
-## Mengganti placeholder dengan fotomu
-1. Kompres foto ke WebP lebar 1600 px, taruh di `public/photos/`.
-2. Di `data/content.ts`, ubah `src`, `alt`, `focus` (posisi wajah, 0 sampai 1), dan `palette` (5 warna hex dari foto, misalnya dengan `node-vibrant`).
-3. Hapus metadata GPS dari foto sebelum dipublikasikan.
+## Mengganti foto atau teks
+1. Kompres foto ke WebP, taruh di `public/photos/`.
+2. Ubah `alt`, `caption`, dan id foto di `data/content.ts`; posisi crop ada di `focus` pada `data/photos.json` (0 sampai 1).
+3. Teks bebas diubah di `data/content.ts`.
+4. Hapus metadata GPS dari foto sebelum dipublikasikan.
 
-## Belum ada (lihat PRD.md)
-Parallax 2.5D dengan segmentasi subjek, scroll-scrubbing, kontak sheet, skrip otomatis untuk palet dan titik fokus, `next/image`, dan hitungan kontras WCAG penuh (sekarang pendekatan cepat).
+## Belum ada
+Parallax 2.5D, `next/image`, dan hitungan kontras WCAG otomatis. Palet di `data/photos.json` belum dipakai UI.
 
 ## Membuka di HP
 - **Satu berkas HTML (paling mudah):** `npm run build:single` menghasilkan `dist/index.html` mandiri. Unggah ke Netlify Drop, Cloudflare Pages, atau GitHub Pages, lalu kirim link-nya.
 - **Situs statis penuh:** `npm run build` menghasilkan folder `out/`. Seret folder itu ke Netlify Drop atau hubungkan repo ke Vercel.
 - **Uji cepat di Wi-Fi yang sama:** `npm run dev -- -H 0.0.0.0`, lalu buka `http://IP-LAPTOP:3000` di HP. Jika diblokir, tambahkan IP itu ke `allowedDevOrigins` di `next.config.mjs`.
-- Jika animasi tidak jalan di Samsung, cek Pengaturan > Aksesibilitas > Peningkatan visibilitas > **Hapus animasi** (harus mati) dan matikan mode hemat daya.

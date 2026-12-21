@@ -22,7 +22,7 @@ export function createMusic(): Music {
     cancelAnimationFrame(fade)
     const from = a!.volume, t0 = performance.now()
     const f = (n: number) => {
-      const k = Math.min(1, (n - t0) / ms); a!.volume = from + (to - from) * k
+      const k = Math.min(1, Math.max(0, (n - t0) / ms)); a!.volume = from + (to - from) * k
       if (k < 1) fade = requestAnimationFrame(f); else done?.()
     }
     fade = requestAnimationFrame(f)
